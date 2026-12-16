@@ -1,4 +1,4 @@
-name: Build WebGL and Deploy to itch.io
+name: Deploy WebGL to itch.io and GitHub Pages
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: webgl-itch-${{ github.ref }}
+  group: webgl-deploy-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   build-and-deploy:
+    if: github.ref == 'refs/heads/deploy'
     name: Build WebGL and deploy to itch.io
     runs-on: ubuntu-latest
 
@@ -28,7 +29,7 @@ jobs:
         uses: Easy-H/unity-webgl-itch@v0.0.1
         with:
           unity-project-path: Happy Planet
-          build-path: build
+          build-path: webgl-output
           build-name: WebGL
           itch-channel: webgl
           unity-license: ${{ secrets.UNITY_LICENSE }}
@@ -37,3 +38,23 @@ jobs:
           butler-api-key: ${{ secrets.BUTLER_API_KEY }}
           itch-user: ${{ vars.ITCH_USER }}
           itch-game: ${{ vars.ITCH_GAME }}
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: webgl-output/WebGL
+
+  deploy-pages:
+    name: Deploy WebGL to GitHub Pages
+    needs: build-and-deploy
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
