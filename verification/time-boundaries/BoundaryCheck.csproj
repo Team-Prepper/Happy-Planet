@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><EnableDefaultCompileItems>true</EnableDefaultCompileItems><NoWarn>0649;0169</NoWarn></PropertyGroup>
+<ItemGroup>
+<Compile Include="../../Happy Planet/Assets/Scripts/HappyPlanet/Unit/Unit.cs" />
+<Compile Include="../../Happy Planet/Assets/Scripts/HappyPlanet/Unit/UnitData.cs" />
+<Compile Include="../../Happy Planet/Assets/Scripts/HappyPlanet/Unit/UnitState.cs" />
+<Compile Include="../../Happy Planet/Assets/Scripts/HappyPlanet/Unit/IUnit.cs" />
+<Compile Include="../../Happy Planet/Assets/Scripts/HappyPlanet/Unit/UnitList.cs" />
+<Compile Include="../../Happy Planet/Assets/Scripts/HappyPlanet/Field/FieldState.cs" />
+<Compile Include="../../Happy Planet/Assets/Scripts/HappyPlanet/Field/FieldStateRecord.cs" />
+<Compile Include="../../Happy Planet/Assets/Scripts/HappyPlanet/Field/IField.cs" />
+<Compile Include="../../Happy Planet/Assets/Scripts/HappyPlanet/Field/PlaygroundField.cs" />
+<Compile Include="../../Happy Planet/Assets/Scripts/HappyPlanet/Field/Log/**/*.cs" />
+<Compile Include="../../Happy Planet/Assets/Scripts/EasyH/Tool/DBKit/IDatabaseConnector.cs" />
+</ItemGroup></Project>

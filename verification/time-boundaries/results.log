@@ -1,0 +1,19 @@
+bulk 0->3: t=3.000000 money=930 energy=103 unit=L0,last=3,alive=True
+bulk 3->0: t=0.000000 money=900 energy=100 unit=L0,last=0,alive=True
+resume 0->2: t=2.000000 money=920 energy=102 unit=L0,last=2,alive=True
+birth1 expiry4 exact: t=4.000000 money=930 energy=103 unit=L0,last=4,alive=True
+expiry+tick: t=4.006945 money=930 energy=103 unit=L0,last=4,alive=False
+expiry-tick: t=3.993056 money=920 energy=102 unit=L0,last=3,alive=True
+birth exact: t=1.000000 money=900 energy=100 unit=L0,last=1,alive=True
+before birth: t=0.993056 money=1000 energy=100 unit=absent
+redo creation and resume: t=2.000000 money=910 energy=101 unit=L0,last=2,alive=True
+level baseline3: t=3.000000 money=890 energy=104 unit=L1,last=3,alive=True
+undo level to0: t=0.000000 money=900 energy=100 unit=L0,last=0,alive=True
+redo level to3: t=3.000000 money=890 energy=104 unit=L1,last=3,alive=True
+removed3: t=3.000000 money=900 energy=103 unit=absent
+undo removal3->2: t=2.000000 money=930 energy=103 unit=L0,last=2,alive=True
+redo removal2->3: t=3.000000 money=910 energy=104 unit=absent
+BUG undo removal3->0: t=0.000000 money=930 energy=103 unit=L0,last=0,alive=True
+BUG replay removal0->3: t=3.000000 money=930 energy=106 unit=absent
+branch new create discards level: t=3.000000 money=860 energy=106 unit=L0,last=3,alive=True
+DB writes: 0:record,1:null,1:record,2:null,1:record,2:null
